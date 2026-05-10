@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Software Developer Course Tracker</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f172a;
+      color: white;
+      padding: 20px;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 15px;
+      border-radius: 12px;
+      min-width: 160px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .phase {
+      background: #111827;
+      margin-bottom: 25px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+
+    .phase-header {
+      background: #1d4ed8;
+      padding: 15px;
+    }
+
+    .course-list {
+      padding: 10px 15px 20px;
+    }
+
+    .course {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      background: #1e293b;
+      border-radius: 10px;
+    }
+
+    .course.completed {
+      opacity: 0.6;
+      text-decoration: line-through;
+    }
+
+    .course-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .time {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      background: #334155;
+      border-radius: 999px;
+      height: 22px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #22c55e;
+      text-align: center;
+      line-height: 22px;
+      font-size: 12px;
+      transition: width 0.3s ease;
+    }
+
+    button {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      background: #020617;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .lock-box {
+      background: #111827;
+      padding: 30px;
+      border-radius: 16px;
+      width: 320px;
+      text-align: center;
+      border: 1px solid #334155;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      margin-top: 15px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    .small {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    @media(max-width: 768px){
+      .course{
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="lockScreen">
+  <div class="lock-box">
+    <h2>Course Tracker</h2>
+    <p class="small">Enter passcode</p>
+
+    <input type="password" id="passwordInput" placeholder="Passcode">
+
+    <button onclick="unlock()">Unlock</button>
+
+    <p class="small" style="margin-top:15px;">
+      Default passcode: <strong>1234</strong>
+    </p>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="topbar">
+    <div>
+      <h1>621 Software Developer Basic</h1>
+      <p>Course Completion Roadmap</p>
+
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar">0%</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="card">
+        <h3 id="completedCount">0</h3>
+        <p>Completed</p>
+      </div>
+
+      <div class="card">
+        <h3 id="remainingCount">0</h3>
+        <p>Remaining</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase">
+    <div class="phase-header">
+      <h2>Phase 1 — Programming Foundations</h2>
+    </div>
+
+    <div class="course-list" id="phase1"></div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase">
+    <div class="phase-header">
+      <h2>Phase 2 — Cloud & DevOps</h2>
+    </div>
+
+    <div class="course-list" id="phase2"></div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase">
+    <div class="phase-header">
+      <h2>Phase 3 — Operating Systems & Networking</h2>
+    </div>
+
+    <div class="course-list" id="phase3"></div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase">
+    <div class="phase-header">
+      <h2>Phase 4 — Cybersecurity</h2>
+    </div>
+
+    <div class="course-list" id="phase4"></div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <div class="phase">
+    <div class="phase-header">
+      <h2>Phase 5 — Advanced Development</h2>
+    </div>
+
+    <div class="course-list" id="phase5"></div>
+  </div>
+
+  <button onclick="resetProgress()">Reset Progress</button>
+
+</div>
+
+<script>
+  const PASSCODE = "1234";
+
+  function unlock() {
+    const input = document.getElementById("passwordInput").value;
+
+    if(input === PASSCODE){
+      document.getElementById("lockScreen").style.display = "none";
+    } else {
+      alert("Wrong passcode");
+    }
+  }
+
+  const phases = {
+    phase1: [
+      ["CompTIA IT Fundamentals: Software Development Concepts", "1h 11m"],
+      ["Programming Fundamentals: Object-oriented Programming", "49m"],
+      ["Software Design and Development: Methodologies", "54m"],
+      ["Software Design and Development: Object-oriented Analysis and Design", "39m"]
+    ],
+
+    phase2: [
+      ["Defining Cloud Computing for Decision-makers", "1h 40m"],
+      ["Cloud Data Platforms: Cloud Computing", "47m"],
+      ["CompTIA A+ Core 1: Cloud Computing Concepts", "1h 18m"],
+      ["Microsoft Azure Fundamentals: Cloud Computing", "1h"],
+      ["Agile Organizations: Cloud for Agile Software Development", "1h 18m"],
+      ["Core DevOps Skills: Moving toward DevOps", "1h 36m"],
+      ["Terraform Techniques & Best Practices", "1h 30m"]
+    ],
+
+    phase3: [
+      ["CompTIA A+ Core 2: Desktop, Server, & Mobile Operating Systems", "1h 18m"],
+      ["CompTIA A+ Core 2: Operating System & Network Management", "1h 51m"],
+      ["Windows Environments", "1h 31m"]
+    ],
+
+    phase4: [
+      ["Information Security for Leaders: An Introduction to InfoSec", "1h 19m"],
+      ["Information Security for Leaders: Elements of InfoSec", "1h 54m"],
+      ["Certified in Cybersecurity: Core Security Principles & Risk Management", "33m"],
+      ["Certified in Cybersecurity: Security Governance, Policies, & Controls", "25m"],
+      ["Certified in Cybersecurity: Physical Access Controls", "35m"],
+      ["Certified in Cybersecurity: Logical Access Controls", "20m"],
+      ["Certified in Cybersecurity: Networking & Security Infrastructure", "46m"],
+      ["Certified in Cybersecurity: Data Security & System Hardening", "30m"],
+      ["Managing Enterprise InfoSec Risks & Risk Tolerance", "1h 44m"],
+      ["CRISC 2023: Risk Management", "1h 18m"],
+      ["Information Security Practices: Multi-year InfoSec Planning", "1h 17m"],
+      ["Information Security: Hardened Security Topologies", "43m"],
+      ["Information Security: Pen Testing", "1h 35m"]
+    ],
+
+    phase5: [
+      ["Secure Programmer: Intro to Programming Standards", "56m"],
+      ["Security Programming: C & C++ Programs", "58m"],
+      ["Systems Engineering: System Architecture & Design", "1h 39m"],
+      ["Graph Data Structures: Understanding Graphs & Knowledge Graphs", "1h 43m"]
+    ]
+  };
+
+  let completedCourses = JSON.parse(localStorage.getItem("completedCourses")) || {};
+
+  function renderCourses() {
+
+    let total = 0;
+    let completed = 0;
+
+    Object.keys(phases).forEach(phaseId => {
+
+      const container = document.getElementById(phaseId);
+      container.innerHTML = "";
+
+      phases[phaseId].forEach(course => {
+
+        total++;
+
+        const [name, duration] = course;
+
+        const div = document.createElement("div");
+        div.className = "course";
+
+        if(completedCourses[name]){
+          div.classList.add("completed");
+          completed++;
+        }
+
+        div.innerHTML = `
+          <div class="course-left">
+            <input type="checkbox"
+              ${completedCourses[name] ? "checked" : ""}
+              onchange="toggleCourse('${name}')"
+            >
+
+            <div>
+              <strong>${name}</strong>
+              <div class="time">${duration}</div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(div);
+      });
+    });
+
+    document.getElementById("completedCount").innerText = completed;
+    document.getElementById("remainingCount").innerText = total - completed;
+
+    const percent = Math.round((completed / total) * 100);
+
+    const bar = document.getElementById("progressBar");
+
+    bar.style.width = percent + "%";
+    bar.innerText = percent + "%";
+  }
+
+  function toggleCourse(name){
+    completedCourses[name] = !completedCourses[name];
+
+    localStorage.setItem(
+      "completedCourses",
+      JSON.stringify(completedCourses)
+    );
+
+    renderCourses();
+  }
+
+  function resetProgress(){
+
+    const confirmReset = confirm("Reset all progress?");
+
+    if(confirmReset){
+      localStorage.removeItem("completedCourses");
+      completedCourses = {};
+      renderCourses();
+    }
+  }
+
+  renderCourses();
+</script>
+
+</body>
+</html>
